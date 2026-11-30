@@ -1,0 +1,2 @@
+# Les migrations générées (Version*.php) sont versionnées ; ce fichier garde le dossier dans Git.
+!.gitignore

@@ -1,0 +1,22 @@
+parameters:
+    app.upload_dir: '%kernel.project_dir%/var/uploads'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $uploadDir: '%app.upload_dir%'
+            string $aiServiceUrl: '%env(AI_SERVICE_URL)%'
+            string $aiInternalToken: '%env(AI_INTERNAL_TOKEN)%'
+            string $offBaseUrl: '%env(OFF_BASE_URL)%'
+            string $offUserAgent: '%env(OFF_USER_AGENT)%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Dto/'
+            - '../src/Enum/'
+            - '../src/Message/'
+            - '../src/Kernel.php'

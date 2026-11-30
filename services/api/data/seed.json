@@ -1,0 +1,133 @@
+{
+  "_comment": "Jeu de démonstration. Valeurs nutritionnelles arrondies et indicatives : remplacer par l'import Ciqual (app:import-ciqual) pour des données de référence.",
+  "ingredients": [
+    {"name": "Blanc de poulet", "aisle": "meat_fish", "kcal": 110, "protein": 23, "carbs": 0, "fat": 1.5, "aliases": ["poulet", "filet de poulet", "escalope de poulet"]},
+    {"name": "Boeuf haché 5%", "aisle": "meat_fish", "kcal": 125, "protein": 21, "carbs": 0, "fat": 5, "aliases": ["boeuf haché", "steak haché", "viande hachée"]},
+    {"name": "Saumon", "aisle": "meat_fish", "kcal": 200, "protein": 20, "carbs": 0, "fat": 13, "aliases": ["pavé de saumon", "filet de saumon"]},
+    {"name": "Thon au naturel", "aisle": "grocery", "kcal": 110, "protein": 25, "carbs": 0, "fat": 1, "aliases": ["thon", "thon en boîte"]},
+    {"name": "Oeuf", "aisle": "dairy_eggs", "kcal": 140, "protein": 12.5, "carbs": 0.7, "fat": 10, "aliases": ["oeufs"]},
+    {"name": "Fromage blanc 0%", "aisle": "dairy_eggs", "kcal": 48, "protein": 8, "carbs": 4, "fat": 0.2, "aliases": ["fromage blanc"]},
+    {"name": "Skyr", "aisle": "dairy_eggs", "kcal": 60, "protein": 10, "carbs": 4, "fat": 0.2, "aliases": []},
+    {"name": "Yaourt grec", "aisle": "dairy_eggs", "kcal": 120, "protein": 5, "carbs": 4, "fat": 9, "aliases": ["yaourt à la grecque"]},
+    {"name": "Lait demi-écrémé", "aisle": "dairy_eggs", "kcal": 46, "protein": 3.3, "carbs": 4.8, "fat": 1.5, "aliases": ["lait"]},
+    {"name": "Emmental râpé", "aisle": "dairy_eggs", "kcal": 370, "protein": 28, "carbs": 0, "fat": 29, "aliases": ["emmental", "fromage râpé", "gruyère râpé"]},
+    {"name": "Mozzarella", "aisle": "dairy_eggs", "kcal": 250, "protein": 18, "carbs": 2, "fat": 19, "aliases": []},
+    {"name": "Feta", "aisle": "dairy_eggs", "kcal": 265, "protein": 15, "carbs": 1, "fat": 22, "aliases": []},
+    {"name": "Beurre", "aisle": "dairy_eggs", "kcal": 745, "protein": 0.7, "carbs": 0.7, "fat": 82, "aliases": []},
+    {"name": "Tofu ferme", "aisle": "grocery", "kcal": 140, "protein": 15, "carbs": 2, "fat": 8.5, "aliases": ["tofu"]},
+    {"name": "Riz basmati cru", "aisle": "grocery", "kcal": 350, "protein": 8, "carbs": 77, "fat": 1, "aliases": ["riz", "riz basmati", "riz blanc"]},
+    {"name": "Pâtes crues", "aisle": "grocery", "kcal": 355, "protein": 12.5, "carbs": 71, "fat": 1.5, "aliases": ["pâtes", "spaghetti", "penne", "coquillettes"]},
+    {"name": "Quinoa cru", "aisle": "grocery", "kcal": 365, "protein": 14, "carbs": 62, "fat": 6, "aliases": ["quinoa"]},
+    {"name": "Flocons d'avoine", "aisle": "grocery", "kcal": 370, "protein": 13, "carbs": 59, "fat": 7, "aliases": ["avoine", "flocon avoine"]},
+    {"name": "Lentilles corail crues", "aisle": "grocery", "kcal": 340, "protein": 25, "carbs": 50, "fat": 1.5, "aliases": ["lentilles corail", "lentilles"]},
+    {"name": "Pois chiches cuits", "aisle": "grocery", "kcal": 140, "protein": 8, "carbs": 18, "fat": 2.5, "aliases": ["pois chiches"]},
+    {"name": "Haricots rouges cuits", "aisle": "grocery", "kcal": 115, "protein": 8, "carbs": 15, "fat": 0.6, "aliases": ["haricots rouges"]},
+    {"name": "Pain complet", "aisle": "bakery", "kcal": 245, "protein": 9, "carbs": 43, "fat": 3, "aliases": ["pain", "pain de mie complet"]},
+    {"name": "Tortilla de blé", "aisle": "bakery", "kcal": 300, "protein": 8, "carbs": 50, "fat": 7, "aliases": ["tortilla", "wrap", "galette de blé"]},
+    {"name": "Pomme de terre", "aisle": "fruits_vegetables", "kcal": 80, "protein": 2, "carbs": 17, "fat": 0.1, "aliases": ["patate"]},
+    {"name": "Patate douce", "aisle": "fruits_vegetables", "kcal": 86, "protein": 1.6, "carbs": 20, "fat": 0.1, "aliases": []},
+    {"name": "Tomate", "aisle": "fruits_vegetables", "kcal": 18, "protein": 0.9, "carbs": 3, "fat": 0.2, "aliases": ["tomate cerise"]},
+    {"name": "Concombre", "aisle": "fruits_vegetables", "kcal": 15, "protein": 0.6, "carbs": 2.5, "fat": 0.1, "aliases": []},
+    {"name": "Courgette", "aisle": "fruits_vegetables", "kcal": 17, "protein": 1.2, "carbs": 2.5, "fat": 0.3, "aliases": []},
+    {"name": "Brocoli", "aisle": "fruits_vegetables", "kcal": 34, "protein": 2.8, "carbs": 4, "fat": 0.4, "aliases": []},
+    {"name": "Épinards", "aisle": "fruits_vegetables", "kcal": 23, "protein": 2.9, "carbs": 1.5, "fat": 0.4, "aliases": ["épinard", "pousses d'épinard"]},
+    {"name": "Poivron", "aisle": "fruits_vegetables", "kcal": 27, "protein": 1, "carbs": 5, "fat": 0.3, "aliases": ["poivron rouge", "poivron vert"]},
+    {"name": "Carotte", "aisle": "fruits_vegetables", "kcal": 36, "protein": 0.8, "carbs": 7, "fat": 0.2, "aliases": []},
+    {"name": "Oignon", "aisle": "fruits_vegetables", "kcal": 40, "protein": 1.1, "carbs": 8, "fat": 0.1, "aliases": ["oignon rouge", "oignon jaune"]},
+    {"name": "Ail", "aisle": "fruits_vegetables", "kcal": 130, "protein": 6, "carbs": 24, "fat": 0.5, "aliases": ["gousse d'ail"]},
+    {"name": "Avocat", "aisle": "fruits_vegetables", "kcal": 160, "protein": 2, "carbs": 2, "fat": 15, "aliases": []},
+    {"name": "Banane", "aisle": "fruits_vegetables", "kcal": 90, "protein": 1.1, "carbs": 20, "fat": 0.3, "aliases": []},
+    {"name": "Pomme", "aisle": "fruits_vegetables", "kcal": 53, "protein": 0.3, "carbs": 12, "fat": 0.2, "aliases": []},
+    {"name": "Fruits rouges", "aisle": "frozen", "kcal": 45, "protein": 1, "carbs": 8, "fat": 0.4, "aliases": ["fruits rouges surgelés", "framboise", "myrtille"]},
+    {"name": "Citron", "aisle": "fruits_vegetables", "kcal": 28, "protein": 0.8, "carbs": 3, "fat": 0.3, "aliases": ["jus de citron"]},
+    {"name": "Huile d'olive", "aisle": "grocery", "kcal": 900, "protein": 0, "carbs": 0, "fat": 100, "aliases": ["huile"]},
+    {"name": "Beurre de cacahuète", "aisle": "grocery", "kcal": 600, "protein": 25, "carbs": 15, "fat": 50, "aliases": ["purée de cacahuète", "beurre de cacahuètes"]},
+    {"name": "Amandes", "aisle": "grocery", "kcal": 620, "protein": 21, "carbs": 9, "fat": 53, "aliases": ["amande"]},
+    {"name": "Miel", "aisle": "grocery", "kcal": 325, "protein": 0.4, "carbs": 80, "fat": 0, "aliases": []},
+    {"name": "Sauce tomate", "aisle": "grocery", "kcal": 35, "protein": 1.5, "carbs": 6, "fat": 0.3, "aliases": ["coulis de tomate", "purée de tomate", "passata"]},
+    {"name": "Lait de coco", "aisle": "grocery", "kcal": 185, "protein": 1.8, "carbs": 3, "fat": 18, "aliases": []},
+    {"name": "Sauce soja", "aisle": "grocery", "kcal": 60, "protein": 8, "carbs": 6, "fat": 0, "aliases": []},
+    {"name": "Whey protéine", "aisle": "grocery", "kcal": 390, "protein": 78, "carbs": 7, "fat": 6, "aliases": ["whey", "protéine en poudre"]}
+  ],
+  "recipes": [
+    {
+      "title": "Poulet, riz et brocoli",
+      "description": "Le classique de la prise de masse propre, prêt en 25 minutes.",
+      "mealType": "lunch", "prepMinutes": 25, "servings": 2,
+      "glutenFree": true, "lactoseFree": true,
+      "steps": ["Cuire le riz 10 minutes dans l'eau bouillante salée.", "Cuire le brocoli à la vapeur 6 minutes.", "Saisir le poulet en dés à l'huile d'olive 7 à 8 minutes, puis déglacer à la sauce soja.", "Servir le tout ensemble."],
+      "ingredients": {"Blanc de poulet": 300, "Riz basmati cru": 150, "Brocoli": 300, "Huile d'olive": 10, "Sauce soja": 20}
+    },
+    {
+      "title": "Porridge protéiné banane et cacahuète",
+      "description": "Petit-déjeuner rassasiant, riche en glucides complexes.",
+      "mealType": "breakfast", "prepMinutes": 8, "servings": 1,
+      "vegetarian": true,
+      "steps": ["Chauffer le lait avec les flocons d'avoine 3 à 4 minutes en remuant.", "Hors du feu, incorporer la whey.", "Ajouter la banane en rondelles et le beurre de cacahuète."],
+      "ingredients": {"Flocons d'avoine": 60, "Lait demi-écrémé": 250, "Banane": 120, "Beurre de cacahuète": 15, "Whey protéine": 25}
+    },
+    {
+      "title": "Omelette épinards et feta",
+      "description": "Rapide, riche en protéines, pauvre en glucides : idéale en sèche.",
+      "mealType": "dinner", "prepMinutes": 10, "servings": 1,
+      "vegetarian": true, "glutenFree": true,
+      "steps": ["Faire tomber les épinards 2 minutes à la poêle avec l'huile.", "Verser les oeufs battus et cuire à feu moyen.", "Émietter la feta, plier l'omelette et servir."],
+      "ingredients": {"Oeuf": 180, "Épinards": 100, "Feta": 40, "Huile d'olive": 5}
+    },
+    {
+      "title": "Bol de saumon, quinoa et avocat",
+      "description": "Bons lipides et protéines pour la récupération.",
+      "mealType": "post_workout", "prepMinutes": 20, "servings": 2,
+      "glutenFree": true, "lactoseFree": true,
+      "steps": ["Rincer puis cuire le quinoa 12 minutes.", "Cuire le saumon à la poêle 3 minutes de chaque côté.", "Dresser avec l'avocat et le concombre en tranches, arroser de citron et de sauce soja."],
+      "ingredients": {"Saumon": 250, "Quinoa cru": 140, "Avocat": 100, "Concombre": 150, "Citron": 30, "Sauce soja": 15}
+    },
+    {
+      "title": "Dahl de lentilles corail",
+      "description": "Plat végétalien complet, économique et facile à préparer à l'avance.",
+      "mealType": "dinner", "prepMinutes": 30, "servings": 4,
+      "vegetarian": true, "vegan": true, "glutenFree": true, "lactoseFree": true,
+      "steps": ["Faire revenir l'oignon et l'ail émincés dans l'huile.", "Ajouter les lentilles, la sauce tomate, le lait de coco et 50 cl d'eau.", "Laisser mijoter 20 minutes, ajouter les épinards 2 minutes avant la fin.", "Servir avec le riz."],
+      "ingredients": {"Lentilles corail crues": 250, "Lait de coco": 200, "Sauce tomate": 300, "Oignon": 100, "Ail": 10, "Épinards": 150, "Riz basmati cru": 200, "Huile d'olive": 10}
+    },
+    {
+      "title": "Pâtes à la bolognaise maigre",
+      "description": "Recharge en glucides avant une grosse séance.",
+      "mealType": "pre_workout", "prepMinutes": 25, "servings": 3,
+      "steps": ["Faire revenir l'oignon et la carotte en petits dés dans l'huile.", "Ajouter le boeuf et le faire dorer.", "Verser la sauce tomate, mijoter 15 minutes.", "Cuire les pâtes, mélanger et parsemer d'emmental."],
+      "ingredients": {"Pâtes crues": 300, "Boeuf haché 5%": 350, "Sauce tomate": 400, "Oignon": 100, "Carotte": 100, "Emmental râpé": 45, "Huile d'olive": 10}
+    },
+    {
+      "title": "Wrap thon, avocat et crudités",
+      "description": "Déjeuner froid à emporter, sans cuisson.",
+      "mealType": "lunch", "prepMinutes": 10, "servings": 2,
+      "lactoseFree": true,
+      "steps": ["Écraser l'avocat avec le citron.", "Tartiner les tortillas, répartir le thon égoutté, la tomate et le concombre.", "Rouler serré et couper en deux."],
+      "ingredients": {"Tortilla de blé": 130, "Thon au naturel": 200, "Avocat": 100, "Tomate": 150, "Concombre": 100, "Citron": 20}
+    },
+    {
+      "title": "Skyr, fruits rouges et amandes",
+      "description": "Collation protéinée prête en 2 minutes.",
+      "mealType": "snack", "prepMinutes": 2, "servings": 1,
+      "vegetarian": true, "glutenFree": true,
+      "steps": ["Verser le skyr dans un bol.", "Ajouter les fruits rouges, les amandes concassées et le miel."],
+      "ingredients": {"Skyr": 250, "Fruits rouges": 100, "Amandes": 20, "Miel": 10}
+    },
+    {
+      "title": "Tofu sauté, riz et légumes",
+      "description": "Sauté végétalien rapide et riche en protéines végétales.",
+      "mealType": "dinner", "prepMinutes": 20, "servings": 2,
+      "vegetarian": true, "vegan": true, "lactoseFree": true,
+      "steps": ["Cuire le riz.", "Faire dorer le tofu en dés dans l'huile.", "Ajouter le poivron, la courgette et l'ail, sauter 6 minutes.", "Assaisonner de sauce soja et servir sur le riz."],
+      "ingredients": {"Tofu ferme": 250, "Riz basmati cru": 150, "Poivron": 150, "Courgette": 200, "Ail": 6, "Sauce soja": 25, "Huile d'olive": 10}
+    },
+    {
+      "title": "Chili de boeuf et haricots rouges",
+      "description": "Idéal en préparation de repas pour la semaine.",
+      "mealType": "dinner", "prepMinutes": 35, "servings": 4,
+      "glutenFree": true, "lactoseFree": true,
+      "steps": ["Faire revenir l'oignon, l'ail et le poivron dans l'huile.", "Ajouter le boeuf et le faire dorer.", "Ajouter la sauce tomate et les haricots, mijoter 20 minutes.", "Servir avec le riz."],
+      "ingredients": {"Boeuf haché 5%": 500, "Haricots rouges cuits": 400, "Sauce tomate": 400, "Poivron": 150, "Oignon": 100, "Ail": 10, "Riz basmati cru": 240, "Huile d'olive": 10}
+    }
+  ]
+}

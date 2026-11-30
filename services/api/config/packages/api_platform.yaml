@@ -1,0 +1,30 @@
+api_platform:
+    title: FitFridge API
+    description: Cuisine et nutrition pour sportifs
+    version: 0.1.0
+    # JSON simple par défaut : plus léger à consommer côté web et mobile.
+    formats:
+        json: ['application/json']
+        jsonld: ['application/ld+json']
+    patch_formats:
+        json: ['application/merge-patch+json']
+    defaults:
+        stateless: true
+        pagination_items_per_page: 30
+        pagination_client_items_per_page: true
+        pagination_maximum_items_per_page: 100
+    swagger:
+        api_keys:
+            JWT:
+                name: Authorization
+                type: header
+
+nelmio_cors:
+    defaults:
+        origin_regex: true
+        allow_origin: ['%env(CORS_ALLOW_ORIGIN)%']
+        allow_methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE']
+        allow_headers: ['Content-Type', 'Authorization']
+        max_age: 3600
+    paths:
+        '^/api/': ~

@@ -1,0 +1,75 @@
+name: fitfridge
+
+x-api-env: &api-env
+  APP_ENV: dev
+  APP_SECRET: ${APP_SECRET:-change-me}
+  DATABASE_URL: postgresql://fitfridge:fitfridge@postgres:5432/fitfridge?serverVersion=16&charset=utf8
+  REDIS_URL: redis://redis:6379
+  MESSENGER_TRANSPORT_DSN: redis://redis:6379/messages
+  JWT_PASSPHRASE: ${JWT_PASSPHRASE:-change-me}
+  AI_SERVICE_URL: http://ai:8001
+  AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-change-me}
+  CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fitfridge
+      POSTGRES_PASSWORD: fitfridge
+      POSTGRES_DB: fitfridge
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitfridge"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+
+  api:
+    build: ./services/api
+    environment: *api-env
+    volumes:
+      - ./services/api:/app
+      - api_vendor:/app/vendor
+      - uploads:/app/var/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # Worker Messenger : traite les analyses IA (photo, voix) en arrière-plan.
+  worker:
+    build: ./services/api
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "-vv"]
+    restart: unless-stopped
+    environment: *api-env
+    volumes:
+      - ./services/api:/app
+      - api_vendor:/app/vendor
+      - uploads:/app/var/uploads
+    depends_on:
+      - api
+
+  ai:
+    build: ./services/ai
+    environment:
+      INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-change-me}
+      AI_MOCK: ${AI_MOCK:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "8001:8001"
+
+volumes:
+  pgdata:
+  api_vendor:
+  uploads:

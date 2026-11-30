@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "FitFridge",
+    "slug": "fitfridge",
+    "scheme": "fitfridge",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "fr.fitfridge.app"
+    },
+    "android": {
+      "package": "fr.fitfridge.app"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FitFridge utilise l'appareil photo pour scanner les codes-barres."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "FitFridge utilise l'appareil photo pour reconnaître les aliments de votre frigo.",
+          "photosPermission": "FitFridge accède à vos photos pour reconnaître les aliments de votre frigo."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "FitFridge utilise le micro pour dicter vos aliments."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

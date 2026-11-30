@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enum;
+
+enum MealType: string
+{
+    case Breakfast = 'breakfast';
+    case Lunch = 'lunch';
+    case Dinner = 'dinner';
+    case Snack = 'snack';
+    case PreWorkout = 'pre_workout';
+    case PostWorkout = 'post_workout';
+}

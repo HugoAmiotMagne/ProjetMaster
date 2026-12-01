@@ -109,6 +109,8 @@ Le milestone est découpé en tickets dans un tableau Trello avec 4 colonnes : *
 
 ## 5. Prototype
 
+**Lien :** [Voir le prototype](https://claude.ai/artifact/EbFSqunQtJTiigTV4Eggss)
+
 **index.html** est un prototype cliquable (à ouvrir dans un navigateur). Il sert à
 faire tester le parcours à un sportif **avant de coder** : on voit tout de suite si un écran n'est pas clair, et
 c'est beaucoup moins cher à corriger qu'une fois développé. L'écran développé devra ensuite être identique au

@@ -54,9 +54,25 @@ Le diagramme se lit de gauche à droite :
 Les points chauds de l'event storming ont été regroupés en problèmes, puis classés selon leur **fréquence**, la
 **gêne** qu'ils causent et leur **lien avec l'objectif sportif**.
 
-Le problème prioritaire est : **« le sportif ne sait pas quoi cuisiner avec ce qu'il a »**. C'est le plus fréquent
-(il revient à chaque repas) et les autres fonctionnalités en dépendent : pour lutter contre le gaspillage ou
-faire les courses, il faut d'abord un frigo à jour.
+### Problèmes classés du plus important au moins important
+
+Chaque problème est noté de 1 à 3 sur la fréquence, la gêne et le lien avec l'objectif sportif ; le score est le
+produit des trois.
+
+| Rang | Problème | Fréquence | Gêne | Lien objectif | Score |
+|---|---|---|---|---|---|
+| 1 | Le sportif ne sait pas quoi cuisiner avec ce qu'il a | 3 | 3 | 3 | **27** |
+| 2 | Des aliments sont jetés car on oublie leur date de péremption | 2 | 3 | 2 | **12** |
+| 3 | Les courses sont incomplètes et longues | 2 | 2 | 2 | **8** |
+| 4 | Le suivi des macros demande trop de saisie | 3 | 2 | 2 | **12** |
+| 5 | Les besoins et le plan du coach sont calculés à la main | 1 | 2 | 2 | **4** |
+
+Le problème n° 1 passe en premier : il revient à chaque repas et les autres en dépendent (pour lutter contre le
+gaspillage ou faire les courses, il faut d'abord un frigo à jour). Les n° 2 et 4 sont à égalité : le gaspillage
+passe avant car il réutilise directement le frigo de M1. Le n° 3 passe avant le n° 4 malgré un score plus
+bas, car il est très petit à livrer une fois que les ingrédients manquants partent dans la liste (M1).
+
+### Roadmap
 
 | Étape | Objectif | Pourquoi |
 |---|---|---|
@@ -64,6 +80,7 @@ faire les courses, il faut d'abord un frigo à jour.
 | R1 | Ne plus jeter d'aliments périmés | Réutilise le frigo de M1 (dates de péremption) |
 | R2 | Faire ses courses sans oubli | Réutilise les ingrédients manquants de M1 |
 | R3 | Suivre ses macros sans tout saisir | Réutilise les recettes cuisinées |
+| Plus tard | Un espace coach | Problème le moins fréquent, à cadrer avec des coachs |
 
 Chaque étape a un objectif mesurable plutôt qu'une liste de fonctionnalités : on sait ainsi quand elle est atteinte.
 
@@ -75,8 +92,12 @@ moins de 2 minutes.
 **Trello :** https://trello.com/invite/b/6b0ea6f60c76779d80939fac/ATTI134f557b0fc081b84d70579a4c10928f576D8082/fitfridge-milestone-m1-que-puis-je-cuisiner
 
 Le milestone est découpé en tickets dans un tableau Trello avec 4 colonnes : **À faire → En cours → En test →
-Terminé**. Une user story = un ticket. Chaque ticket contient la user story, une règle, un exemple et une
-checklist de tâches techniques.
+Terminé**. Une user story = un ticket. Chaque ticket contient :
+- la user story ;
+- une règle métier et un exemple (qui devient un test) ;
+- une **règle d'écran** et le **lien vers l'écran du prototype** ;
+- les **décisions techniques** prises pendant les spikes ;
+- une checklist de **tâches techniques** (une demi-journée maximum chacune).
 
 | Ticket | Story | Colonne |
 |---|---|---|
@@ -114,8 +135,8 @@ Un spike est un petit test technique, limité dans le temps, pour répondre à u
 
 **Exemple :** pour reconnaître les aliments sur la photo du frigo, deux solutions étaient possibles : un LLM
 multimodal (une IA qui comprend les images) ou YOLO (un modèle de détection d'objets). On a gardé le **LLM**
-parce qu'il n'y a pas de modèle à entraîner et qu'il sait aussi estimer les quantités. Cette décision est ensuite
-notée dans les tickets concernés.
+parce qu'il n'y a pas de modèle à entraîner et qu'il sait aussi estimer les quantités. Cette décision est notée dans les
+tickets concernés (FF-01 et FF-02) comme règle technique.
 
 ## 7. Développement et déploiement
 
@@ -136,3 +157,22 @@ notée dans les tickets concernés.
 - Le ticket passe dans « En test » : on vérifie qu'il fait bien ce que la user story demande.
 - Une fois validé, il passe dans « Terminé ».
 - À la fin du milestone, on crée la version `v0.2.0` et on la met en **production**.
+
+## 8. Feedback client
+
+- Chaque ticket « En test » est testé par un sportif sur l'environnement de test : il refait l'exemple du ticket
+  et compare l'écran au prototype.
+- S'il refuse, son retour devient un **bug** rattaché au ticket, avec un exemple qui le reproduit (et donc un test).
+- À la fin du milestone, on vérifie l'**objectif** : combien de dîners ont été cuisinés à partir d'une recette
+  proposée ? Si l'objectif n'est pas atteint, on retourne voir les sportifs pour comprendre pourquoi.
+
+## 9. Observabilité et monitoring
+
+- **Monitoring** (savoir que ça casse) : alertes si l'API ne répond plus, si le taux d'erreurs augmente, ou si
+  trop d'analyses photo échouent.
+- **Observabilité** (comprendre pourquoi) : erreurs remontées avec leur contexte (Sentry) et logs qui permettent
+  de suivre une photo de l'envoi jusqu'aux recettes proposées. Jamais de photo ni de donnée de santé dans les logs.
+- **Mesure de l'objectif** : on compte les recettes cuisinées depuis une suggestion, pour suivre la métrique de M1.
+
+Ce qu'on apprend ici (bugs, analyses qui échouent, objectif non atteint) repart dans le backlog : c'est le début
+du cycle suivant.

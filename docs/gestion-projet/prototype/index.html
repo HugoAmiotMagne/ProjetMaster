@@ -3,54 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FitFridge — prototype</title>
+<title>FitFridge — prototype M1 (v0.2.0)</title>
 <style>
-  body { margin:0; font-family: system-ui, sans-serif; background:#ddd; display:flex; justify-content:center; padding:30px; }
-  .phone { width:360px; height:640px; background:#f4f1ec; border:10px solid #111; border-radius:32px; padding:20px; box-sizing:border-box; }
-  .screen { display:none; } .screen.on { display:block; }
-  h2 { margin:0 0 16px; }
-  .card { background:#fff; border:1px solid #e3ded6; border-radius:12px; padding:12px; margin-bottom:10px; }
-  .muted { color:#6b7570; font-size:13px; }
-  button { width:100%; border:0; border-radius:12px; padding:12px; font-size:15px; font-weight:600; background:#1f7a4d; color:#fff; cursor:pointer; margin-top:10px; }
-  button.sec { background:#fff; color:#1f7a4d; border:1px solid #1f7a4d; }
+  :root { --bg:#f4f1ec; --card:#fff; --ink:#1f2a24; --muted:#6b7570; --green:#1f7a4d; --green-l:#e3f2ea; --orange:#c76a12; --orange-l:#fbecd9; --line:#e3ded6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#d9d6cf; color:var(--ink); display:flex; gap:32px; justify-content:center; padding:28px 16px; flex-wrap:wrap; }
+  .phone { width:375px; height:760px; background:var(--bg); border-radius:36px; border:10px solid #111; overflow:hidden; display:flex; flex-direction:column; position:relative; }
+  .status { height:26px; font-size:12px; display:flex; justify-content:space-between; padding:6px 22px 0; color:#333; }
+  .screen { flex:1; overflow-y:auto; padding:10px 16px 16px; display:none; }
+  .screen.on { display:block; }
+  h2 { font-size:22px; margin:6px 0 12px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border-radius:14px; padding:12px; margin-bottom:10px; border:1px solid var(--line); }
+  .btn { display:block; width:100%; border:0; border-radius:12px; padding:13px; font-size:15px; font-weight:600; cursor:pointer; background:var(--green); color:#fff; margin-top:8px; }
+  .btn.sec { background:#fff; color:var(--green); border:1px solid var(--green); }
+  .btn.link { background:none; color:var(--green); padding:8px; font-weight:500; }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .row { display:flex; align-items:center; gap:8px; }
+  .row .grow { flex:1; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; background:var(--orange-l); color:var(--orange); font-weight:600; }
+  .pill.g { background:var(--green-l); color:var(--green); }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:20px; padding:5px 10px; font-size:12px; cursor:pointer; }
+  .chip.on { background:var(--green); color:#fff; border-color:var(--green); }
+  .qty { display:flex; align-items:center; gap:4px; } .qty button { width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .qty input { width:56px; text-align:center; border:1px solid var(--line); border-radius:8px; padding:4px; }
+  .grey { color:#999; font-size:11px; }
+  .tabs { display:flex; border-top:1px solid var(--line); background:#fff; }
+  .tabs div { flex:1; text-align:center; font-size:11px; padding:8px 0 14px; color:var(--muted); cursor:pointer; }
+  .tabs div.on { color:var(--green); font-weight:700; }
+  .viewfinder { height:420px; border-radius:16px; background:linear-gradient(160deg,#3d4a44,#1c2420); position:relative; display:flex; align-items:center; justify-content:center; color:#cfd; font-size:13px; }
+  .shutter { width:70px; height:70px; border-radius:50%; background:#fff; border:5px solid #9bb; margin:16px auto 0; cursor:pointer; }
+  .spinner { width:46px; height:46px; border:5px solid var(--line); border-top-color:var(--green); border-radius:50%; animation:s 1s linear infinite; margin:80px auto 16px; }
+  @keyframes s { to { transform:rotate(360deg) } }
+  .gauge { height:8px; background:var(--line); border-radius:8px; overflow:hidden; margin:6px 0 2px; } .gauge div { height:100%; }
+  .toast { position:absolute; left:16px; right:16px; bottom:70px; background:#1f2a24; color:#fff; padding:10px 12px; border-radius:10px; font-size:13px; display:none; }
+  section h3 { font-size:14px; margin:14px 0 6px; }
+  .rayon { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:12px 0 4px; }
 </style>
 </head>
 <body>
+
+
 <div class="phone">
+  <div class="status"><span>20:07</span><span>●●● 82 %</span></div>
 
-  <div class="screen on" id="s1">
+  <!-- 1. Frigo -->
+  <div class="screen" data-title="1. Frigo">
     <h2>Mon frigo</h2>
-    <div class="card">Œufs <span class="muted">— 6</span></div>
-    <button onclick="go(2)">Prendre mon frigo en photo</button>
+    <button class="btn" onclick="go(2)">Prendre mon frigo en photo</button>
+    <section>
+      <h3>Ce que j'ai (<span id="fridgeCount">2</span>)</h3>
+      <div id="fridgeList"></div>
+    </section>
+    <button class="btn sec" onclick="go(3)">Que puis-je cuisiner ?</button>
   </div>
 
-  <div class="screen" id="s2">
+  <!-- 4. Validation -->
+  <div class="screen" data-title="2. Validation">
     <h2>Vérifiez ce qu'on a trouvé</h2>
-    <div class="card"><input type="checkbox" checked> Poulet <span class="muted">— 300 g</span></div>
-    <button onclick="go(3)">Ajouter au frigo</button>
+    <p class="muted">Décochez ce qui n'est pas dans votre frigo, corrigez les quantités.</p>
+    <div id="detected"></div>
+        <button class="btn" id="addBtn" onclick="confirmDetection()">Ajouter 4 aliments au frigo</button>
   </div>
 
-  <div class="screen" id="s3">
+  <!-- 5. Suggestions -->
+  <div class="screen" data-title="3. Que puis-je cuisiner ?">
     <h2>Que puis-je cuisiner ?</h2>
-    <div class="card">
-      <b>Poulet curry coco</b> <span class="muted">— 25 min</span>
-      <div class="muted">Il manque : lait de coco (200 ml)</div>
-      <button onclick="go(4)">Ajouter à ma liste</button>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      <span class="chip" data-f="post" onclick="toggleFilter(this)">Post-entraînement</span>
+      <span class="chip" data-f="fast" onclick="toggleFilter(this)">20 min ou moins</span>
     </div>
+    <div id="suggestions"></div>
   </div>
 
-  <div class="screen" id="s4">
-    <h2>Liste de courses</h2>
-    <div class="card"><input type="checkbox"> Lait de coco <span class="muted">— 200 ml</span></div>
-    <button class="sec" onclick="go(1)">Retour au frigo</button>
+  <!-- 6. Liste -->
+  <div class="screen" data-title="4. Liste de courses">
+    <h2>Courses</h2>
+    <div id="shopping"></div>
   </div>
 
+  <div class="toast" id="toast"></div>
+  <div class="tabs">
+    <div data-t="1" onclick="go(1)">Frigo</div>
+    <div data-t="3" onclick="go(3)">Cuisiner</div>
+    <div data-t="4" onclick="go(4)">Courses</div>
+    <div>Profil</div>
+  </div>
 </div>
+
 <script>
+  const today = new Date();
+  let fridge = [
+    { name: 'Œufs', grams: 360, days: 10 },
+    { name: 'Lait de coco', grams: 100, days: 60 },
+  ];
+  const detection = [
+    { name: 'Poulet', grams: 300, keep: true, known: true, days: null },
+    { name: 'Riz basmati', grams: 500, keep: true, known: true, days: null },
+    { name: 'Brocoli', grams: 200, keep: true, known: true, days: null },
+    { name: 'Sauce maison', grams: 150, keep: true, known: false, days: null },
+  ];
+  const recipes = [
+    { id: 'bowl', title: 'Bowl poulet riz brocoli', min: 15, kcal: 540, prot: 42, post: true, ing: [['Poulet',150],['Riz basmati',100],['Brocoli',100]] },
+    { id: 'omelette', title: 'Omelette protéinée', min: 10, kcal: 380, prot: 28, post: true, ing: [['Œufs',180]] },
+    { id: 'curry', title: 'Poulet curry coco', min: 25, kcal: 700, prot: 40, post: false, ing: [['Poulet',150],['Riz basmati',100],['Lait de coco',200]] },
+    { id: 'saumon', title: 'Saumon riz épinards', min: 20, kcal: 610, prot: 38, post: true, ing: [['Saumon',150],['Riz basmati',100],['Épinards',100]] },
+    { id: 'lasagnes', title: 'Lasagnes bolognaise', min: 70, kcal: 820, prot: 36, post: false, ing: [['Bœuf haché',150],['Pâtes à lasagne',100],['Tomates',200],['Mozzarella',100],['Oignon',50]] },
+  ];
+  const aisles = { 'Lait de coco': 'Épicerie', 'Saumon': 'Boucherie-poissonnerie', 'Épinards': 'Fruits et légumes' };
+  let shopping = [{ name: 'Lait de coco', grams: 100, aisle: 'Épicerie' }];
+  let added = new Set();
+  let filters = new Set();
+  
+  const screens = [...document.querySelectorAll('.screen')];
+
   function go(n) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
-    document.getElementById('s' + n).classList.add('on');
+    screens.forEach((s, i) => s.classList.toggle('on', i === n - 1));
+    document.querySelectorAll('.tabs div').forEach(t => t.classList.toggle('on', t.dataset.t == n));
+    ({ 1: renderFridge, 2: renderDetection, 3: renderSuggestions, 4: renderShopping })[n]?.();
   }
+  function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
+  const soon = d => d !== null && d <= 3;
+
+  function renderFridge() {
+    document.getElementById('fridgeCount').textContent = fridge.length;
+    document.getElementById('fridgeList').innerHTML = fridge.map(f => `<div class="card row"><span class="grow">${f.name}</span><span class="muted">${f.grams} g</span>${soon(f.days) ? '<span class="pill">bientôt périmé</span>' : ''}</div>`).join('');
+  }
+
+
+  function renderDetection() {
+    const dates = [['Aujourd\'hui',0],['3 j',3],['1 sem.',7],['Autre date',14]];
+    document.getElementById('detected').innerHTML = detection.map((d, i) => `
+      <div class="card">
+        <div class="row">
+          <input type="checkbox" ${d.keep ? 'checked' : ''} onchange="detection[${i}].keep=this.checked;renderDetection()">
+          <span class="grow"><b>${d.name}</b> ${d.known ? '' : '<span class="grey">non reconnu</span>'}</span>
+          <div class="qty"><button onclick="qty(${i},-50)">−</button><input value="${d.grams}" onchange="detection[${i}].grams=+this.value;renderDetection()"><button onclick="qty(${i},50)">+</button></div>
+        </div>
+        ${d.grams <= 0 ? '<div style="color:#b33;font-size:12px;margin-top:4px">La quantité doit être supérieure à 0.</div>' : ''}
+        <div class="row" style="gap:5px;margin-top:8px;flex-wrap:wrap"><span class="muted" style="font-size:12px">Périme :</span>
+          ${dates.map(([l, v]) => `<span class="chip ${d.days === v ? 'on' : ''}" onclick="detection[${i}].days=${d.days === v ? 'null' : v};renderDetection()">${l}</span>`).join('')}
+        </div>
+      </div>`).join('');
+    const kept = detection.filter(d => d.keep);
+    const btn = document.getElementById('addBtn');
+    btn.textContent = `Ajouter ${kept.length} aliment${kept.length > 1 ? 's' : ''} au frigo`;
+    btn.disabled = kept.length === 0 || kept.some(d => d.grams <= 0);
+  }
+  function qty(i, delta) { detection[i].grams = Math.max(0, detection[i].grams + delta); renderDetection(); }
+  function confirmDetection() {
+    detection.filter(d => d.keep).forEach(d => fridge.push({ name: d.name, grams: d.grams, days: d.days, known: d.known }));
+    toast(`${detection.filter(d => d.keep).length} aliments ajoutés au frigo`);
+    go(3);
+  }
+
+  function have(name) { return fridge.filter(f => f.name === name && f.known !== false).reduce((s, f) => s + f.grams, 0); }
+  function analyse(r) {
+    const missing = r.ing.filter(([n, g]) => have(n) < g).map(([n, g]) => [n, g - have(n)]);
+    const usesSoon = r.ing.some(([n]) => fridge.some(f => f.name === n && soon(f.days)));
+    return { ...r, missing, usesSoon };
+  }
+  function toggleFilter(el) { const f = el.dataset.f; filters.has(f) ? filters.delete(f) : filters.add(f); el.classList.toggle('on'); renderSuggestions(); }
+
+  function card(r) {
+    const done = added.has(r.id);
+    return `<div class="card">
+      <div class="row"><b class="grow">${r.title}</b><span class="muted">${r.min} min</span></div>
+      <div class="muted">${r.kcal} kcal · ${r.prot} g de protéines par portion</div>
+      ${r.usesSoon ? '<div style="margin-top:4px"><span class="pill">utilise vos aliments bientôt périmés</span></div>' : ''}
+      ${r.missing.length ? `<div style="font-size:13px;margin-top:6px">Il manque : ${r.missing.map(([n, g]) => `${n} (${g} g)`).join(', ')}</div>
+        <button class="btn ${done ? 'sec' : ''}" style="padding:8px" ${done ? 'disabled' : ''} onclick="addMissing('${r.id}')">${done ? '✓ Dans votre liste' : 'Ajouter à ma liste'}</button>` : ''}
+    </div>`;
+  }
+  function renderSuggestions() {
+    let list = recipes.map(analyse).filter(r => r.missing.length <= 2);
+    if (filters.has('post')) list = list.filter(r => r.post);
+    if (filters.has('fast')) list = list.filter(r => r.min <= 20);
+    const ready = list.filter(r => !r.missing.length), almost = list.filter(r => r.missing.length);
+    const el = document.getElementById('suggestions');
+    if (!ready.length && !almost.length) { el.innerHTML = '<p style="margin-top:30px;text-align:center">Rien de faisable pour l\'instant.</p><button class="btn sec">Voir les recettes qui demandent le moins de courses</button>'; return; }
+    el.innerHTML = (ready.length ? `<section><h3>Faisable maintenant</h3>${ready.map(card).join('')}</section>` : '')
+      + (almost.length ? `<section><h3>Il manque 1 ou 2 ingrédients</h3>${almost.map(card).join('')}</section>` : '');
+  }
+  function addMissing(id) {
+    const r = analyse(recipes.find(x => x.id === id));
+    r.missing.forEach(([n, g]) => {
+      const line = shopping.find(s => s.name === n);
+      line ? line.grams += g : shopping.push({ name: n, grams: g, aisle: aisles[n] || 'Autre' });
+    });
+    added.add(id);
+    toast(`${r.missing.length} ingrédient${r.missing.length > 1 ? 's' : ''} ajouté${r.missing.length > 1 ? 's' : ''} à Courses`);
+    renderSuggestions();
+  }
+  function renderShopping() {
+    const byAisle = {};
+    shopping.forEach(s => (byAisle[s.aisle] ||= []).push(s));
+    document.getElementById('shopping').innerHTML = Object.entries(byAisle).map(([a, items]) =>
+      `<div class="rayon">${a}</div>` + items.map(s => `<div class="card row"><input type="checkbox"><span class="grow">${s.name}</span><span class="muted">${s.grams} ${s.name === 'Lait de coco' ? 'ml' : 'g'}</span></div>`).join('')).join('');
+  }
+
+  go(1);
 </script>
 </body>
 </html>

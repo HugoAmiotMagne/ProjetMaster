@@ -53,8 +53,7 @@
   <ul id="nav"></ul>
   <div class="note">
     Prototype jetable : données fictives, aucun appel serveur.<br>
-    Chaque écran est référencé dans les tickets de <code>05-backlog-m1.md</code>. Libellés à reprendre <b>à l'identique</b>.<br><br>
-    <label><input type="checkbox" id="failMode"> Simuler un échec d'analyse (FF-02)</label>
+    Parcours : Frigo → « Prendre mon frigo en photo » → Validation → Que puis-je cuisiner ? → « Ajouter à ma liste » → Liste de courses.
   </div>
 </aside>
 
@@ -62,50 +61,26 @@
   <div class="status"><span>20:07</span><span>●●● 82 %</span></div>
 
   <!-- 1. Frigo -->
-  <div class="screen" data-title="1. Frigo (FF-01, FF-04)">
+  <div class="screen" data-title="1. Frigo">
     <h2>Mon frigo</h2>
     <button class="btn" onclick="go(2)">Prendre mon frigo en photo</button>
-    <button class="btn link" onclick="go(2)">Choisir une photo</button>
     <section>
       <h3>Ce que j'ai (<span id="fridgeCount">2</span>)</h3>
       <div id="fridgeList"></div>
     </section>
-    <button class="btn sec" onclick="go(5)">Que puis-je cuisiner ?</button>
-  </div>
-
-  <!-- 2. Photo -->
-  <div class="screen" data-title="2. Photo (FF-01)">
-    <h2>Photo</h2>
-    <div class="viewfinder">Cadrez l'intérieur du frigo</div>
-    <div class="shutter" onclick="startAnalysis()"></div>
-    <button class="btn link" onclick="go(1)">Annuler</button>
-  </div>
-
-  <!-- 3. Analyse -->
-  <div class="screen" data-title="3. Analyse (FF-02)">
-    <div id="anaWait">
-      <div class="spinner"></div>
-      <p style="text-align:center;font-weight:600">Analyse de votre frigo…</p>
-      <p id="anaLong" class="muted" style="text-align:center;display:none">C'est plus long que d'habitude</p>
-    </div>
-    <div id="anaFail" style="display:none;margin-top:90px;text-align:center">
-      <p style="font-weight:600">L'analyse n'a pas abouti.</p>
-      <button class="btn" onclick="startAnalysis()">Réessayer</button>
-      <button class="btn sec" onclick="go(1)">Saisir à la main</button>
-    </div>
+    <button class="btn sec" onclick="go(3)">Que puis-je cuisiner ?</button>
   </div>
 
   <!-- 4. Validation -->
-  <div class="screen" data-title="4. Validation (FF-03, FF-04)">
+  <div class="screen" data-title="2. Validation">
     <h2>Vérifiez ce qu'on a trouvé</h2>
     <p class="muted">Décochez ce qui n'est pas dans votre frigo, corrigez les quantités.</p>
     <div id="detected"></div>
-    <button class="btn link" onclick="go(2)">+ Ajouter une autre photo</button>
-    <button class="btn" id="addBtn" onclick="confirmDetection()">Ajouter 4 aliments au frigo</button>
+        <button class="btn" id="addBtn" onclick="confirmDetection()">Ajouter 4 aliments au frigo</button>
   </div>
 
   <!-- 5. Suggestions -->
-  <div class="screen" data-title="5. Que puis-je cuisiner ? (FF-05, FF-06, FF-07)">
+  <div class="screen" data-title="3. Que puis-je cuisiner ?">
     <h2>Que puis-je cuisiner ?</h2>
     <div class="row" style="gap:6px;flex-wrap:wrap">
       <span class="chip" data-f="post" onclick="toggleFilter(this)">Post-entraînement</span>
@@ -115,40 +90,21 @@
   </div>
 
   <!-- 6. Liste -->
-  <div class="screen" data-title="6. Liste de courses (FF-07)">
+  <div class="screen" data-title="4. Liste de courses">
     <h2>Courses</h2>
     <div id="shopping"></div>
-  </div>
-
-  <!-- 7. Recette -->
-  <div class="screen" data-title="7. Recette (FF-08, FF-09)">
-    <button class="btn link" style="width:auto;padding-left:0" onclick="go(5)">‹ Suggestions</button>
-    <h2 id="rTitle"></h2>
-    <div class="muted" id="rMeta"></div>
-    <div class="card" style="margin-top:12px">
-      <div class="row"><b class="grow">Pour ce repas</b><span class="grey">valeurs indicatives</span></div>
-      <div class="gauge"><div id="rGauge"></div></div>
-      <div id="rGaugeTxt" style="font-size:13px"></div>
-      <div class="muted" id="rProt"></div>
-    </div>
-    <div class="card"><b>Ingrédients</b><div id="rIng" class="muted" style="margin-top:6px"></div></div>
-    <div class="card row"><span class="grow">Portions</span>
-      <div class="qty"><button onclick="portions(-1)">−</button><input id="rPortions" value="1" readonly><button onclick="portions(1)">+</button></div></div>
-    <button class="btn" onclick="cooked()">J'ai cuisiné cette recette</button>
   </div>
 
   <div class="toast" id="toast"></div>
   <div class="tabs">
     <div data-t="1" onclick="go(1)">Frigo</div>
-    <div data-t="5" onclick="go(5)">Cuisiner</div>
-    <div data-t="6" onclick="go(6)">Courses</div>
+    <div data-t="3" onclick="go(3)">Cuisiner</div>
+    <div data-t="4" onclick="go(4)">Courses</div>
     <div>Profil</div>
   </div>
 </div>
 
 <script>
-  // Données fictives du prototype — profil : objectif calorique 1 800 kcal → 600 kcal par repas.
-  const MEAL_TARGET = 600;
   const today = new Date();
   let fridge = [
     { name: 'Œufs', grams: 360, days: 10 },
@@ -171,8 +127,7 @@
   let shopping = [{ name: 'Lait de coco', grams: 100, aisle: 'Épicerie' }];
   let added = new Set();
   let filters = new Set();
-  let current = null;
-
+  
   const screens = [...document.querySelectorAll('.screen')];
   const nav = document.getElementById('nav');
   screens.forEach((s, i) => { const li = document.createElement('li'); li.textContent = s.dataset.title; li.onclick = () => go(i + 1); nav.appendChild(li); });
@@ -181,7 +136,7 @@
     screens.forEach((s, i) => s.classList.toggle('on', i === n - 1));
     [...nav.children].forEach((li, i) => li.classList.toggle('on', i === n - 1));
     document.querySelectorAll('.tabs div').forEach(t => t.classList.toggle('on', t.dataset.t == n));
-    ({ 1: renderFridge, 4: renderDetection, 5: renderSuggestions, 6: renderShopping })[n]?.();
+    ({ 1: renderFridge, 2: renderDetection, 3: renderSuggestions, 4: renderShopping })[n]?.();
   }
   function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
   const soon = d => d !== null && d <= 3;
@@ -191,21 +146,6 @@
     document.getElementById('fridgeList').innerHTML = fridge.map(f => `<div class="card row"><span class="grow">${f.name}</span><span class="muted">${f.grams} g</span>${soon(f.days) ? '<span class="pill">bientôt périmé</span>' : ''}</div>`).join('');
   }
 
-  let timers = [];
-  function startAnalysis() {
-    timers.forEach(clearTimeout); timers = [];
-    go(3);
-    document.getElementById('anaWait').style.display = 'block';
-    document.getElementById('anaFail').style.display = 'none';
-    document.getElementById('anaLong').style.display = 'none';
-    const fail = document.getElementById('failMode').checked;
-    // Prototype accéléré : 1,5 s ≈ 30 s réelles, 3 s ≈ 60 s.
-    timers.push(setTimeout(() => document.getElementById('anaLong').style.display = 'block', 1500));
-    timers.push(setTimeout(() => {
-      if (fail) { document.getElementById('anaWait').style.display = 'none'; document.getElementById('anaFail').style.display = 'block'; }
-      else go(4);
-    }, fail ? 3000 : 2200));
-  }
 
   function renderDetection() {
     const dates = [['Aujourd\'hui',0],['3 j',3],['1 sem.',7],['Autre date',14]];
@@ -230,7 +170,7 @@
   function confirmDetection() {
     detection.filter(d => d.keep).forEach(d => fridge.push({ name: d.name, grams: d.grams, days: d.days, known: d.known }));
     toast(`${detection.filter(d => d.keep).length} aliments ajoutés au frigo`);
-    go(5);
+    go(3);
   }
 
   function have(name) { return fridge.filter(f => f.name === name && f.known !== false).reduce((s, f) => s + f.grams, 0); }
@@ -244,7 +184,7 @@
   function card(r) {
     const done = added.has(r.id);
     return `<div class="card">
-      <div class="row"><b class="grow" style="cursor:pointer" onclick="openRecipe('${r.id}')">${r.title}</b><span class="muted">${r.min} min</span></div>
+      <div class="row"><b class="grow">${r.title}</b><span class="muted">${r.min} min</span></div>
       <div class="muted">${r.kcal} kcal · ${r.prot} g de protéines par portion</div>
       ${r.usesSoon ? '<div style="margin-top:4px"><span class="pill">utilise vos aliments bientôt périmés</span></div>' : ''}
       ${r.missing.length ? `<div style="font-size:13px;margin-top:6px">Il manque : ${r.missing.map(([n, g]) => `${n} (${g} g)`).join(', ')}</div>
@@ -277,25 +217,6 @@
     document.getElementById('shopping').innerHTML = Object.entries(byAisle).map(([a, items]) =>
       `<div class="rayon">${a}</div>` + items.map(s => `<div class="card row"><input type="checkbox"><span class="grow">${s.name}</span><span class="muted">${s.grams} ${s.name === 'Lait de coco' ? 'ml' : 'g'}</span></div>`).join('')).join('');
   }
-  function openRecipe(id) {
-    current = recipes.find(r => r.id === id);
-    document.getElementById('rPortions').value = 1;
-    document.getElementById('rTitle').textContent = current.title;
-    document.getElementById('rMeta').textContent = `${current.min} min · 1 portion`;
-    document.getElementById('rIng').innerHTML = current.ing.map(([n, g]) => `${n} — ${g} g`).join('<br>');
-    renderGauge();
-    go(7);
-  }
-  function renderGauge() {
-    const p = +document.getElementById('rPortions').value, kcal = current.kcal * p, ratio = kcal / MEAL_TARGET;
-    const g = document.getElementById('rGauge');
-    g.style.width = Math.min(100, ratio * 100) + '%';
-    g.style.background = ratio <= 1.1 ? 'var(--green)' : 'var(--orange)';
-    document.getElementById('rGaugeTxt').innerHTML = `<b>${kcal} / ${MEAL_TARGET} kcal</b> pour ce repas`;
-    document.getElementById('rProt').textContent = `${current.prot * p} g de protéines`;
-  }
-  function portions(d) { const i = document.getElementById('rPortions'); i.value = Math.max(1, +i.value + d); renderGauge(); }
-  function cooked() { toast('Ajouté à votre journal'); setTimeout(() => go(5), 900); }
 
   go(1);
 </script>

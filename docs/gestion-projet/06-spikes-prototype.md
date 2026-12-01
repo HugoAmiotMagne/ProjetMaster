@@ -1,8 +1,8 @@
-# 7. Le pont : spikes et prototype
+# 6. Le pont : spikes et prototype
 
 Avant la première ligne de code de production, on lève les incertitudes techniques (spikes) et on valide les
 écrans avec le sportif (prototype). Chaque décision est reportée dans le ticket concerné
-([`06-backlog-m1.md`](06-backlog-m1.md)) sous forme de contrainte technique ou de règle d'écran.
+([`05-backlog-m1.md`](05-backlog-m1.md)) sous forme de contrainte technique ou de règle d'écran.
 
 ## Prototype cliquable
 

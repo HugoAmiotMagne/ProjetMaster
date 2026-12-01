@@ -13,13 +13,12 @@ Projet : **FitFridge** (ce dépôt), application web + mobile de cuisine et de n
 | # | Étape | Livrable | Fichier |
 |---|-------|----------|---------|
 | 1 | Langage partagé | Glossaire métier, chargé automatiquement dans le contexte de l'agent (`CLAUDE.md` → `@glossaire.md`) | [`glossaire.md`](../../glossaire.md) |
-| 2 | Process actuels | Event storming de la vie du sportif **avant** l'application, avec les points chauds | [`02-process-actuels.md`](02-process-actuels.md) |
+| 2 | Process actuels | Event storming de la vie du sportif **avant** l'application, avec les points chauds | [`02-process-actuels.md`](02-process-actuels.md) + [`event-storming.drawio`](event-storming.drawio) |
 | 3 | Roadmap | Priorisation des problèmes, roadmap par objectifs mesurables | [`03-roadmap.md`](03-roadmap.md) |
-| 4 | Réponse aux problèmes | Impact mapping : objectif → acteur → impact → livrable | [`04-impact-mapping.md`](04-impact-mapping.md) |
-| 5 | Découpage | User story mapping et user stories (qui / pourquoi / comment) | [`05-user-stories.md`](05-user-stories.md) |
-| 6 | Backlog | Tickets du milestone M1 : règles métier, règles d'écran, contraintes techniques, exemples, tâches techniques | [`06-backlog-m1.md`](06-backlog-m1.md) |
-| 7 | Le pont | Spikes techniques et prototype cliquable | [`07-spikes-prototype.md`](07-spikes-prototype.md), [`prototype/`](prototype/index.html) |
-| 8 | Suite | Développement, déploiement, feedback, monitoring (théorique) | [`08-dev-deploy-feedback.md`](08-dev-deploy-feedback.md) |
+| 4 | Réponse aux problèmes | Impact mapping + user stories (qui / pourquoi / comment) + exemples, story map, DoR / DoD | [`04-user-stories.md`](04-user-stories.md) + [`user-stories.drawio`](user-stories.drawio) |
+| 5 | Backlog | Tickets du milestone M1 dans Trello : règles métier, règles d'écran, contraintes techniques, exemples, tâches techniques | [`05-backlog-m1.md`](05-backlog-m1.md) + [Trello](https://trello.com/b/yVskivkz/fitfridge-milestone-m1-que-puis-je-cuisiner) |
+| 6 | Le pont | Spikes techniques et prototype cliquable | [`06-spikes-prototype.md`](06-spikes-prototype.md), [`prototype/`](prototype/index.html) |
+| 7 | Suite | Développement, déploiement, feedback, monitoring (théorique) | [`07-dev-deploy-feedback.md`](07-dev-deploy-feedback.md) |
 
 ## La boucle en une phrase
 

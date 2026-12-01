@@ -1,4 +1,4 @@
-# 6. Backlog du milestone M1 — tickets
+# 5. Backlog du milestone M1 — tickets
 
 **Milestone M1 · version 0.2.0**
 **Objectif :** savoir quoi cuisiner ce soir avec ce qu'on a.
@@ -6,17 +6,32 @@
 suggestion ; médiane < 2 min entre la photo du frigo et la recette choisie.
 **Contenu :** les stories qui servent cet objectif, et seulement elles.
 
-Une story = un ticket. Chaque ticket contient : la story, les règles métier, les règles d'écran, les contraintes
+Une story = un ticket (le ticket FF-0n porte la story US-0n du diagramme `user-stories.drawio`). Chaque ticket contient : la story, les règles métier, les règles d'écran, les contraintes
 techniques, les exemples (qui deviennent les tests d'acceptation), les tâches techniques (chacune ≤ ½ journée),
 le lien vers l'écran du prototype et l'état actuel dans le dépôt.
 
-## Tableau kanban
+## Tableau kanban (Trello)
 
-Colonnes : **À faire** → **En cours (max 2)** → **En test** → **Intégré** → **Fait**. On tire d'abord ce dont les
-autres tickets dépendent.
+**Tableau : https://trello.com/b/yVskivkz/fitfridge-milestone-m1-que-puis-je-cuisiner**
 
-| Ordre | Ticket | Story | Dépend de | Estimation | Étiquettes |
-|---|---|---|---|---|---|
+Colonnes : **À faire** → **En cours (max 2)** → **En test** → **Terminé**. On tire d'abord ce dont les autres
+tickets dépendent. Chaque carte reprend la fiche ci-dessous et une checklist « Tâches techniques ».
+
+| Ordre | Ticket | Story | Dépend de | Estimation | Étiquettes | Colonne |
+|---|---|---|---|---|---|---|
+| 1 | T-01 | Banc de tests d'acceptation du parcours | — | 1 j | technique | Terminé |
+| 2 | FF-01 | Photographier son frigo | — | ½ j | mobile, frigo | Terminé |
+| 3 | FF-02 | Suivre l'analyse | FF-01 | ½ j | mobile, api, ia | En test |
+| 4 | FF-03 | Valider la détection | FF-02 | 1 j | mobile, frigo | En cours |
+| 5 | FF-05 | Faisables d'abord | T-01 | 1 j | api, ia, mobile | En cours |
+| 6 | FF-04 | Indiquer la péremption | FF-03 | ½ j | mobile, frigo | À faire |
+| 7 | FF-06 | Filtrer post-entraînement / temps | FF-05 | ½ j | api, mobile | À faire |
+| 8 | FF-07 | Envoyer les manquants à la liste | FF-05 | 1 j | api, mobile, courses | À faire |
+| 9 | FF-08 | Kcal et protéines face à l'objectif | FF-05 | ½ j | mobile | À faire |
+| 10 | FF-09 | « J'ai cuisiné cette recette » | FF-05 | 1 j | api, mobile, mesure | À faire |
+| 11 | T-02 | Environnement de test déployé | — | 1 j | technique, devops | À faire |
+
+---|---|---|---|---|---|
 | 1 | T-01 | Banc de tests d'acceptation du parcours | — | 1 j | technique |
 | 2 | FF-01 | Photographier son frigo | — | ½ j | mobile, frigo |
 | 3 | FF-02 | Suivre l'analyse | FF-01 | ½ j | mobile, api, ia |
@@ -427,7 +442,7 @@ Règle: un repas cuisiné depuis une suggestion est compté
 - [ ] Champ `fromSuggestion` + migration + groupe de sérialisation — 1 h
 - [ ] Bouton et choix des portions sur la fiche recette (paramètre de navigation `from=suggestion`) — 2 h
 - [ ] Test fonctionnel — 1 h
-- [ ] Requête de mesure documentée dans `docs/gestion-projet/08-dev-deploy-feedback.md` — 30 min
+- [ ] Requête de mesure documentée dans `docs/gestion-projet/07-dev-deploy-feedback.md` — 30 min
 
 **Prototype :** écran « 7. Recette ».
 

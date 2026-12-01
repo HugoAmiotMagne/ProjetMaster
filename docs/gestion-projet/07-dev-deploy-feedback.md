@@ -1,4 +1,4 @@
-# 8. Étapes suivantes : développement, déploiement, feedback, monitoring
+# 7. Étapes suivantes : développement, déploiement, feedback, monitoring
 
 Étapes théoriques, décrites pour fermer la boucle discovery → delivery → discovery. Rien ici n'est encore en place
 au-delà de ce que contient déjà le dépôt (CI GitHub Actions, Docker Compose).

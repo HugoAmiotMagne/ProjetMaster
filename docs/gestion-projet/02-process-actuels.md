@@ -3,11 +3,8 @@
 Comment un sportif gère aujourd'hui son alimentation, **sans FitFridge** : de la fixation de ses besoins jusqu'à
 l'aliment jeté. Le temps s'écoule de gauche à droite ; chaque section est un moment de la semaine.
 
-![Event storming des process actuels](event-storming/event-storming.png)
-
-- Fichier éditable : [`event-storming/event-storming.drawio`](event-storming/event-storming.drawio) (ouvrir dans draw.io / diagrams.net)
-- Version vectorielle : [`event-storming/event-storming.svg`](event-storming/event-storming.svg)
-- Source : [`event-storming/generate.py`](event-storming/generate.py) régénère les deux fichiers.
+**Diagramme : [`event-storming.drawio`](event-storming.drawio)** — à ouvrir dans draw.io / diagrams.net
+(ou l'extension VS Code « Draw.io Integration »).
 
 ## Légende
 

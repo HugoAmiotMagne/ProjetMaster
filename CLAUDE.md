@@ -14,5 +14,5 @@ Si un nouveau terme métier apparaît, ajoute-le dans `glossaire.md`.
 ## Gestion de projet
 
 Le backlog, les règles métier et d'écran de chaque ticket sont dans `docs/gestion-projet/`.
-Avant de développer un ticket, lis sa fiche dans `docs/gestion-projet/06-backlog-m1.md` et respecte
+Avant de développer un ticket, lis sa fiche dans `docs/gestion-projet/05-backlog-m1.md` et respecte
 ses règles et exemples : l'écran livré doit être conforme au prototype (`docs/gestion-projet/prototype/`).
